@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/cam" },
+    { "source": "/.netlify/identity/(.*)", "destination": "/api/cam" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
