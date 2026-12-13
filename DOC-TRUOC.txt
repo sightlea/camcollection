@@ -1,0 +1,67 @@
+﻿CẢM. 1.5  |  BẢN NETLIFY
+Cài Node.js 24 trên máy tính và giải nén ZIP. Mở Terminal trong thư mục có netlify.toml.
+Bản này khởi tạo dữ liệu trống. Người chơi đăng ký bằng email. Web gốc giữ nguyên.
+
+CÁCH 1  •  DÙNG NETLIFY CLI
+
+1. Chạy lần lượt
+
+   npm ci
+   npx netlify-cli login
+   npx netlify-cli sites:create
+
+   Nếu đã có một dự án Netlify muốn dùng, thay dòng cuối bằng npx netlify-cli link.
+   Chọn đúng dự án vì bước phát hành sẽ thay nội dung đang chạy trên đó.
+
+2. Mở trang quản trị dự án Netlify, chọn Identity rồi Enable Identity.
+   Muốn cho mọi người tự đăng ký thì chọn Registration là Open.
+   Giữ xác nhận email và kiểm tra địa chỉ web dùng để gửi liên kết.
+
+3. Kiểm tra đúng dự án rồi phát hành
+
+   npx netlify-cli status
+   npx netlify-cli deploy --prod
+
+   Lệnh deploy tự build và gửi cả giao diện lẫn hai Functions.
+   Không kéo riêng ZIP, thư mục gốc hoặc dist lên Netlify Drop. Cách đó thiếu máy chủ.
+
+CÁCH 2  •  DÙNG GIT
+
+Đưa toàn bộ thư mục đã giải nén lên một kho Git riêng tư.
+Trên Netlify, chọn Import an existing project và chọn kho đó.
+Thư mục gốc là nơi có netlify.toml. Build bằng npm run build, xuất dist,
+Functions ở netlify/functions. Bật Identity như bước 2. Dùng Node.js 24.
+
+SAU KHI PHÁT HÀNH
+
+• Mở trang mới, đăng ký email, xác nhận qua thư rồi vào mục Cá nhân.
+• Để bật quyền quản trị Khán đài, lấy ID công khai của chính bạn ở cuối trang Cá nhân
+  trên web mới. Đặt biến CAM_FOUNDER_ID trong Environment variables của dự án,
+  phạm vi Functions, sau đó deploy lại. Nếu để trống thì chưa ai có quyền quản trị.
+• Kiểm tra Túi đồ, điểm danh, tải lại trang và xem số dư. Mở Cảm. bóng để đồng bộ lịch.
+  Hàm lich chạy lúc 0h Việt Nam trên bản production. Lịch phụ thuộc nguồn thể thao bên ngoài.
+• Dữ liệu được lưu ở Netlify Blobs trong cùng dự án, kho cam-world, mục world-v1.cam.
+  Không xóa kho này khi cập nhật web. Bản này phù hợp cho nhóm nhỏ. Khi nhiều người truy cập
+  đồng thời, nên chuyển sang cơ sở dữ liệu chuyên dụng vì mỗi lần ghi lưu lại một tệp SQLite.
+• Sao lưu sau khi có người chơi bằng lệnh sau. Giữ bản sao ở nơi riêng tư, ngoài mã nguồn.
+
+   npx netlify-cli blobs:get cam-world world-v1.cam --output ../cam-backup.gz
+
+CHẠY THỬ
+
+Sau npm ci, chạy npm run dev rồi mở địa chỉ in trên màn hình. Chế độ này dùng tài khoản
+mẫu tạm thời, không gửi email và không cập nhật lịch thật. Dừng bằng Ctrl+C.
+Kiểm tra tự động bằng npm run build, npm test và npm run check.
+
+CẤU TRÚC
+
+nguon-goc chứa mã nguồn Cảm. 1.5 cùng toàn bộ ảnh, font, dữ liệu mùa thẻ và mã giao diện.
+client chứa đăng nhập email cho Netlify. server chứa API và bộ lưu trữ.
+tools/build.mjs ghép ứng dụng từ mã gốc, chỉ sao chép tài nguyên công khai vào dist.
+netlify/functions chứa hai hàm cam và lich. Không cần khóa chuyển tài khoản hay tài khoản ChatGPT.
+
+Tham khảo
+https://cli.netlify.com/commands/deploy/
+https://docs.netlify.com/manage/security/secure-access-to-sites/identity/get-started/
+https://docs.netlify.com/build/data-and-storage/netlify-blobs/
+
