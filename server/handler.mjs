@@ -1,5 +1,5 @@
-import { getUser } from "@netlify/identity";
-import { getStore } from "@netlify/blobs";
+import { getUser } from "./vercel-adapter.mjs";
+import { getStore } from "./vercel-adapter.mjs";
 import { scoped } from "./bindings.mjs";
 import { transact } from "./database.mjs";
 import { createHash } from "node:crypto";
