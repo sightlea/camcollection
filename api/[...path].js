@@ -1,4 +1,4 @@
-import { handle } from "../server/handler.mjs";
+import { handle } from "../.cam-build/handler.mjs";
 import { handleIdentity, verifyToken } from "../server/vercel-adapter.mjs";
 
 async function onRequest(request) {

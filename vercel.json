@@ -1,9 +1,14 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/[...path].js": {
+      "includeFiles": ".cam-build/**"
+    }
+  },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/cam" },
-    { "source": "/.netlify/identity/(.*)", "destination": "/api/cam" },
+    { "source": "/api/(.*)", "destination": "/api/[...path]" },
+    { "source": "/.netlify/identity/(.*)", "destination": "/api/[...path]" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
